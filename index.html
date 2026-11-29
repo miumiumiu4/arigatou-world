@@ -1127,8 +1127,10 @@ async function startKart(cid,net){busy=true;for(let i=0;i<=10;i++){fade=i/10;awa
   await done;if(net)raceNetStop(net);for(let i=0;i<=10;i++){fade=i/10;await sleep(18);}R=null;mode='world';mapToast(MAPS[map].name);for(let i=10;i>=0;i--){fade=i/10;await sleep(18);}busy=false;save();}
 
 
-// ================= オンライン（ほかの プレイヤーに であえる・スタンプだけ） =================
-// ★ Firebase を作ったら、ここに設定をはりつける（null のあいだは オンライン機能は ぜんぶ オフ）
+// ================= オンライン（ほかの プレイヤーに であえる・スタンプで あいさつ。対戦とレースは下の「ともだち対戦」） =================
+// Firebase（Realtime Database・匿名ログイン）の設定。ここの値は公開してよいもの。
+// だれが どこを 読み書きできるかは Firebase の決まり（rules）で決める。案は firebase-rules.proposed.json と docs/firebase-rules.md
+// null にすると オンライン機能は ぜんぶ オフ（一人用だけ）
 const FIREBASE_CONFIG={
   apiKey:"AIzaSyBsMOesiFz5gJb7jIUz8sTv7Fe6Inr4T2Q",
   authDomain:"arigatou-world.firebaseapp.com",
